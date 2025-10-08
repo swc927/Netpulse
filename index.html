@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NetPulse by SWC</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+  <header class="app-header">
+    <h1>NetPulse <span>by SWC</span></h1>
+    <p class="tagline">Real world network insights with a glow aesthetic</p>
+  </header>
+
+  <main class="container">
+    <section class="card ip-card">
+      <h2>Your Internet Address</h2>
+      <div class="readout">
+        <div><span class="label">IP</span><span id="ip">Detecting…</span></div>
+        <div><span class="label">Version</span><span id="ipVer">Detecting…</span></div>
+        <div><span class="label">City</span><span id="city">Detecting…</span></div>
+        <div><span class="label">Region</span><span id="region">Detecting…</span></div>
+        <div><span class="label">Country</span><span id="country">Detecting…</span></div>
+        <div><span class="label">ISP</span><span id="isp">Detecting…</span></div>
+        <div><span class="label">ASN</span><span id="asn">Detecting…</span></div>
+      </div>
+      <div class="actions">
+        <button id="refreshIP" class="btn">Refresh</button>
+      </div>
+    </section>
+
+    <section class="card net-card">
+      <h2>Network Status</h2>
+      <div class="readout">
+        <div><span class="label">Online</span><span id="online">Detecting…</span></div>
+        <div><span class="label">Protocol</span><span id="https">Detecting…</span></div>
+        <div><span class="label">Connection Type</span><span id="etype">Detecting…</span></div>
+        <div><span class="label">Downlink Mbps</span><span id="downlink">Detecting…</span></div>
+        <div><span class="label">Estimated RTT ms</span><span id="rtt">Detecting…</span></div>
+        <div><span class="label">Save Data</span><span id="saveData">Detecting…</span></div>
+        <div><span class="label">Browser</span><span id="browser">Detecting…</span></div>
+        <div><span class="label">Platform</span><span id="platform">Detecting…</span></div>
+      </div>
+      <div class="actions">
+        <button id="recheckNet" class="btn">Re run checks</button>
+      </div>
+    </section>
+
+    <section class="card safety-card">
+      <h2>Connection Safety</h2>
+      <div class="score-wrap">
+        <div id="safetyScore" class="score">--</div>
+        <div id="safetyLabel" class="score-label">Analysing…</div>
+      </div>
+      <ul class="hints" id="safetyHints"></ul>
+    </section>
+
+    <section class="card firewall-card">
+      <h2>Firewall Strictness</h2>
+      <div class="score-wrap">
+        <div id="fwLevel" class="score">--</div>
+        <div id="fwLabel" class="score-label">Analysing…</div>
+      </div>
+      <p class="small">Heuristic based on WebRTC ICE candidates. This is indicative only.</p>
+      <div class="actions">
+        <button id="checkFirewall" class="btn">Run firewall probe</button>
+      </div>
+    </section>
+
+    <section class="card speed-card">
+      <h2>Speed Test</h2>
+      <div class="readout">
+        <div><span class="label">Latency ms</span><span id="latency">--</span></div>
+        <div><span class="label">Jitter ms</span><span id="jitter">--</span></div>
+        <div><span class="label">Download Mbps</span><span id="dlMbps">--</span></div>
+      </div>
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+      <div class="actions">
+        <button id="runSpeed" class="btn primary">Run speed test</button>
+        <button id="cancelSpeed" class="btn subtle" disabled>Cancel</button>
+      </div>
+      <p class="small">Uses public endpoints. Results vary by location, caching, and browser constraints.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with love and glow. #MettaWelfareAssociation</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
