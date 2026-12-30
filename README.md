@@ -34,3 +34,7 @@ Then visit http://localhost:5173
 
 ## Notes
 The safety and firewall checks are best effort and cannot fully assess router or OS level configuration. Speed test uses public endpoints and may be affected by caching and peering.
+
+## Tool update
+
+Cancel pending latency requests and prevent an abandoned speed test from starting a download.

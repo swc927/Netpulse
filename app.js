@@ -148,15 +148,16 @@ function displayFirewall(results){
   $("#fwLabel").textContent = text
 }
 
-async function ping(url = "https://www.google.com/generate_204", count = 5){
+async function ping(url = "https://www.google.com/generate_204", count = 5, signal){
   const times = []
   for(let i=0;i<count;i++){
     const t0 = performance.now()
     try{
-      await fetch(url, { cache: "no-store", mode: "no-cors" })
+      await fetch(url, { cache: "no-store", mode: "no-cors", signal })
       const t1 = performance.now()
       times.push(t1 - t0)
     }catch(e){
+      if (signal?.aborted) throw e
       times.push(1000)
     }
   }
@@ -166,6 +167,7 @@ async function ping(url = "https://www.google.com/generate_204", count = 5){
   return { avg, jitter }
 }
 
+let testId = 0
 let controller = null
 
 async function downloadSpeed(bytes = 20000000){
@@ -221,25 +223,31 @@ function init(){
   })
 
   $("#cancelSpeed").addEventListener("click", () => {
+    testId++
+    $("#dlMbps").textContent = "Cancelled"
     if(controller){ controller.abort(); controller = null }
     setRunning(false)
     $("#progressBar").style.width = "0%"
   })
 
   $("#runSpeed").addEventListener("click", async () => {
+    const id = ++testId
     try{
       setRunning(true)
       $("#progressBar").style.width = "0%"
-      const p = await ping()
+      controller = new AbortController()
+      const p = await ping(undefined, 5, controller.signal)
+      if (id !== testId) return
       $("#latency").textContent = Math.round(p.avg).toString()
       $("#jitter").textContent = Math.round(p.jitter).toString()
       const dl = await downloadSpeed(20000000) // 20 MB
+      if (id !== testId) return
       $("#dlMbps").textContent = dl.toFixed(2)
     }catch(e){
+      if (id !== testId) return
       $("#dlMbps").textContent = "Unavailable"
     }finally{
-      setRunning(false)
-      controller = null
+      if (id === testId) { setRunning(false); controller = null }
     }
   })
 
